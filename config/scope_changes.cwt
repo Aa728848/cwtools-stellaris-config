@@ -2990,6 +2990,22 @@ alias[trigger:count_rival_country] = {
 }
 
 ## push_scope = country
+###Iterate through all countries the current country has declared an Ideological Rivalry on
+alias[trigger:any_ideological_rival_country] = {
+	alias_name[trigger] = alias_match_left[trigger]
+}
+
+###Iterate through all countries the current country has declared an Ideological Rivalry on
+alias[trigger:count_ideological_rival_country] = {
+	##cardinality = 0..1
+	## push_scope = country
+	limit = { alias_name[trigger] = alias_match_left[trigger] }
+	count = int_value_field
+	count = value[variable]
+	count = all
+}
+
+## push_scope = country
 ###Iterate through each country rivalled by the current country
 alias[effect:random_rival_country] = {
 	##cardinality = 0..1
@@ -3025,6 +3041,51 @@ alias[effect:ordered_rival_country] = {
 	order_by = enum[order_by]
 	## cardinality = 0..inf
 	order_by = { 
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+	##cardinality = 0..1
+	inverse = bool
+	##cardinality = 0..1
+	limit = { alias_name[trigger] = alias_match_left[trigger] }
+	alias_name[effect] = alias_match_left[effect]
+}
+
+## push_scope = country
+###Iterate through all countries the current country has declared an Ideological Rivalry on
+alias[effect:random_ideological_rival_country] = {
+	##cardinality = 0..1
+	limit = { alias_name[trigger] = alias_match_left[trigger] }
+	alias_name[effect] = alias_match_left[effect]
+
+	##cardinality = 0..1
+	weights = {
+		alias_name[modifier_rule] = alias_match_left[modifier_rule]
+	}
+}
+
+## push_scope = country
+###Iterate through all countries the current country has declared an Ideological Rivalry on
+alias[effect:every_ideological_rival_country] = {
+	##cardinality = 0..1
+	limit = { alias_name[trigger] = alias_match_left[trigger] }
+	alias_name[effect] = alias_match_left[effect]
+}
+
+## push_scope = country
+###Iterate through all countries the current country has declared an Ideological Rivalry on - executes the enclosed effects on one of them for which the limit triggers return true. Picks the specific object according to the order specified (position 0, order_by = trigger:num_pops would run the effects on the X with the most pops)
+alias[effect:ordered_ideological_rival_country] = {
+	## cardinality = 0..1
+	position = int[0..inf]
+	##cardinality = 0..1
+	order_by = value_field
+	##cardinality = 0..1
+	order_by = value[variable]
+	##cardinality = 0..1
+	order_by = trigger:<trigger>
+	##cardinality = 0..1
+	order_by = enum[order_by]
+	## cardinality = 0..inf
+	order_by = {
 		alias_name[trigger] = alias_match_left[trigger]
 	}
 	##cardinality = 0..1

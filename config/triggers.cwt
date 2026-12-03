@@ -1312,6 +1312,9 @@ alias[trigger:has_building_construction] = bool
 ###Checks if the planet has any, or a specific, ongoing building construction
 alias[trigger:has_building_construction] = <building>
 
+###Checks if the colony has a free slot that can hold the given building
+alias[trigger:has_free_slot_for_building] = <building>
+
 ###Checks if an AI empire has a certain personality type
 alias[trigger:has_ai_personality] = <ai_personality>
 ###Checks if a country has a certain AI personality behavior
@@ -5597,6 +5600,17 @@ alias[trigger:combined_emitter_reach] = {
 		alias_name[trigger] = alias_match_left[trigger]
 	}
 	value = int_value_field
+}
+
+###Checks the combined reach score of the scoped starbase's emitters for the given ideology, optionally limited by triggers
+alias[trigger:combined_emitter_reach_score] = {
+	ideology = scope[ideology]
+	## cardinality = 0..1
+	## push_scope = colony
+	limit = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+	value = float_value_field
 }
 
 ###Checks the number of ideologies clashing with the scoped ideology

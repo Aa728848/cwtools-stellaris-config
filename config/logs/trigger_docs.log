@@ -5206,6 +5206,25 @@ country_defeats_nomads_in_war - Checks if the war goal of the given country's si
 country_defeats_nomads_in_war = <eventtarget, country>
 Supported Scopes: war
 
+combined_emitter_reach_score - Returns the summed ideological reach score of the given ideology's emitters that pass the optional limit.
+combined_emitter_reach_score = { ideology = <ideology> limit = { <triggers> } value = <value> }
+Supported Scopes: starbase
+
+has_free_slot_for_building - Checks if the colony has a free slot that can hold the given building
+has_free_slot_for_building = building_autochthon_monument
+Supported Scopes: planet ship colony
+
+any_ideological_rival_country - Iterate through all countries the scoped country has declared an Ideological Rivalry on - checks whether the enclosed triggers return true for any of them
+any_ideological_rival_country = { <triggers> }
+Supported Scopes: country
+
+count_ideological_rival_country - Iterate through all countries the scoped country has declared an Ideological Rivalry on - checks whether the enclosed triggers return true for X/all of them
+count_ideological_rival_country = {
+	count = <num/all/variable>
+	limit = { <triggers> }
+}
+Supported Scopes: country
+
 
 =================
 
@@ -12113,6 +12132,31 @@ Supported Scopes: ideology
 
 validate_species_rights - Validates the scoped country species rights
 validate_species_rights = yes
+Supported Scopes: country
+
+random_ideological_rival_country - Iterate through all countries the scoped country has declared an Ideological Rivalry on - executes the enclosed effects on one of them for which the limit triggers return true. Picks the specific object randomly.
+random_ideological_rival_country = {
+	limit = { <triggers> }
+	weights = { (optional - adds weights to affect the chance a specific object is selected)
+		base = float
+		modifier = { <add/factor = float> <triggers> }
+	}
+	<effects>
+}
+Supported Scopes: country
+
+ordered_ideological_rival_country - Iterate through all countries the scoped country has declared an Ideological Rivalry on - executes the enclosed effects on one of them for which the limit triggers return true. Picks the specific object according to the order specified (position 0, order_by = trigger:num_pops would run the effects on the X with the most pops)
+ordered_ideological_rival_country = {
+	limit = { <triggers> }
+	position = <integer, starting with 0>
+	order_by = <variable>/trigger:<trigger>
+	inverse = yes/no (default: no - if yes, then 0 is lowest rather than highest)
+	<effects>
+}
+Supported Scopes: country
+
+every_ideological_rival_country - Iterate through all countries the scoped country has declared an Ideological Rivalry on - executes the enclosed effects on all of them for which the limit triggers return true
+every_ideological_rival_country = { limit = { <triggers> } <effects> }
 Supported Scopes: country
 
 
