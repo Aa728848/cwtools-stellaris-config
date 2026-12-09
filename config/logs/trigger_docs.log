@@ -4987,7 +4987,7 @@ count_ship_size_in_orbit = {
 }
 Supported Scopes: megastructure planet ship starbase
 
-count_species_on_council - Get the number of different species on council
+count_species_on_council - Get the number of different species on council (including the ruler)
 count_species_on_council >= <int>
 Supported Scopes: country
 
@@ -5224,6 +5224,10 @@ count_ideological_rival_country = {
 	limit = { <triggers> }
 }
 Supported Scopes: country
+
+has_pop_category - Checks if the pop group has any pop category. Pops that never got a job have none
+has_pop_category = yes/no
+Supported Scopes: pop_group
 
 
 =================
@@ -8495,6 +8499,8 @@ change_government = {
 	cooldown = no (default: yes)
 	remove_invalid_civics = yes (default: no)
 }
+or
+change_government = { authority = <key> (optional) add_civic = <key> } # keeps the current civics, drops the removable ones that conflict with the added civic, then drops the lowest AI-weighted removable ones while over budget, no change if the result is invalid
 Supported Scopes: country
 
 ship_event - Fires a ship event for the scoped ship, with optional DAYS and RANDOM delay
@@ -11772,7 +11778,7 @@ convert_fleet = { who = <country losing the fleet> }
 Supported Scopes: country
 
 convert_to_ideology - Converts a number of pops in the scoped pop group to the given ideology's faction.
-convert_to_ideology = { ideology = <ideology> amount = <amount> }
+convert_to_ideology = { ideology = <ideology> amount = <int> OR percentage = <0-1> }
 Supported Scopes: pop_group
 
 copy_modules_from - Copies modules from a megastructure to another.
@@ -12159,6 +12165,9 @@ every_ideological_rival_country - Iterate through all countries the scoped count
 every_ideological_rival_country = { limit = { <triggers> } <effects> }
 Supported Scopes: country
 
+switch_to_ideology - Switch a number of pops in the scoped pop group from an ideology's to a given ideology's faction.
+switch_to_ideology = { from = <ideology> to = <ideology> amount = <int> OR percentage = <0-1> }
+Supported Scopes: pop_group
+
 
 =================
-

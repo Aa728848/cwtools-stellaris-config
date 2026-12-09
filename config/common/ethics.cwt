@@ -5,6 +5,7 @@ types = {
 		modifiers = {
 			"pop_$_attraction_mult" = Pops
 			"pop_$_attraction_add" = Pops
+			"colony_$_ideological_reach_add" = Colony
 		}
 		localisation = {
 			## required

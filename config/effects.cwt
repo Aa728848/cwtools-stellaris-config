@@ -1155,6 +1155,9 @@ alias[effect:change_government] = {
 	## cardinality = 0..1
 	authority = <authority>
 	## cardinality = 0..1
+	### Keeps current civics and removes conflicting or lowest AI-weighted removable civics while over budget.
+	add_civic = <civic_or_origin.civic>
+	## cardinality = 0..1
 	### random includes starting civics
 	civics = random
 	## cardinality = 0..1
@@ -7915,7 +7918,20 @@ alias[effect:convert_fleet] = {
 ## engine_evidence = FUN_02aef1d0 -> FUN_01068400 -> CPopGroup::ConvertToFaction (12 loops); dump L6610556
 alias[effect:convert_to_ideology] = {
 	ideology = scope[ideology]
-	amount = value_field
+	## cardinality = 0..1
+	amount = int_value_field
+	## cardinality = 0..1
+	percentage = value_field[0.0..1.0]
+}
+
+###Switches a number of pops in the scoped pop group from one ideology's faction to another
+alias[effect:switch_to_ideology] = {
+	from = scope[ideology]
+	to = scope[ideology]
+	## cardinality = 0..1
+	amount = int_value_field
+	## cardinality = 0..1
+	percentage = value_field[0.0..1.0]
 }
 
 ###Copies the modules of the given megastructure onto the scoped megastructure

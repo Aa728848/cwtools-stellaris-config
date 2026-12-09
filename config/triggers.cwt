@@ -95,6 +95,9 @@ alias[trigger:has_opinion_modifier] = {
 ## engine_evidence = CHasFlagTrigger::ActualEvaluate (loop in the command implementation); dump L7235978
 alias[trigger:has_pop_group_flag] = value[pop_group_flag]
 alias[trigger:has_pop_group_flag] = enum[pop_group_flag_enum]
+
+###Checks if the pop group has any pop category. Pops that never got a job have none
+alias[trigger:has_pop_category] = bool
 ## severity = warning
 ###Checks if the empire has a specific, arbitrarily-named, flag
 ## cost = o(n)

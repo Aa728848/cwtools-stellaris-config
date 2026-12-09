@@ -2746,6 +2746,8 @@ NGameplay = {
 	## cardinality = 0..1
 	NOMAD_BORDERS_CLOSED_POLICY_FLAG = enum[policy_flag]
 	## cardinality = 0..1
+	AUTO_SELL_SURPLUS_POLICY_FLAG = enum[policy_flag]
+	## cardinality = 0..1
 	SET_DEFENDER_WAR_GOAL_TIME_LIMIT = float
 	
 	## cardinality = 0..1
@@ -3714,6 +3716,8 @@ NGameplay = {
 	IDEOLOGY_LOCK_ASCENSION_PERK = localisation
 	## cardinality = 0..1
 	IDEOLOGICAL_REVOLT_SITUATION_FLAG = localisation
+	## cardinality = 0..1
+	FORCE_OF_WILL_UNIFICATION_WAR = value[war_flag]
 }
 
 NSpecies = {
@@ -4367,6 +4371,10 @@ NAI = {
 	## cardinality = 0..1
 	AI_MARKET_BUY_MONTHS_OF_COVER = int
 	## cardinality = 0..1
+	AI_MARKET_BUY_PRIORITY_MONTHS_OF_COVER = int
+	## cardinality = 0..1
+	AI_MARKET_PLAN_SURPLUS_SHARE = float
+	## cardinality = 0..1
 	AI_MARKET_SELL_STOCKPILE_FULFILLMENT = float
 	## cardinality = 0..1
 	AI_MARKET_SELL_MONTHS_TO_FULL = int
@@ -4376,6 +4384,13 @@ NAI = {
 	AI_MARKET_SURPLUS_MONTHS_OF_COVER = int
 	## cardinality = 0..1
 	AI_MARKET_SURPLUS_BUY_FULFILLMENT = float
+	## cardinality = 0..1
+	AI_MARKET_SURPLUS_CURRENCY_FULFILLMENT = float
+	## cardinality = 0..1
+	AI_MARKET_SURPLUS_BUY_STEPS = {
+		## cardinality = 1..inf
+		float
+	}
 	## cardinality = 0..1
 	AI_MARKET_RESERVE_BUY_FULFILLMENT = float
 	## cardinality = 0..1

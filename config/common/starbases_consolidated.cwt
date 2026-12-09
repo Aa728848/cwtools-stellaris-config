@@ -621,6 +621,9 @@ starbase_level = {
 	## cardinality = 0..1
 	is_waystation = bool
 	## cardinality = 0..1
+	### Default yes, if yes armies cannot land on planets in the system while this starbase is hostile and active.
+	prevents_army_landing = bool
+	## cardinality = 0..1
 	starbase_capacity_used = int
 	## cardinality = 0..1
 	picture = {

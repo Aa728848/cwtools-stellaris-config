@@ -1,7 +1,7 @@
 {
   "_schema": "cwtools/shader-abi-audit/v1",
   "game": "stellaris",
-  "game_version": "4.6.1",
+  "game_version": "4.6.2",
   "review_status": "complete",
   "automatic_promotion": false,
   "candidate_universe": {
@@ -17,11 +17,11 @@
     "source_directory": "gfx/FX"
   },
   "game_identity": {
-    "launcher_raw_version": "v4.6.1",
-    "launcher_settings_sha256": "10cc399f71fe3a9462061b941349b7632f48007c26091588e9b46a9caeba2721",
+    "launcher_raw_version": "v4.6.2",
+    "launcher_settings_sha256": "74333e66f7a1cb19e7c53a1e652620f5ff5335cb1b7a1317917680f14f8d53fc",
     "executable": "stellaris.exe",
-    "executable_size": 47366776,
-    "executable_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f"
+    "executable_size": 47419512,
+    "executable_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38"
   },
   "executable_string_scan": {
     "policy": "String presence is candidate evidence only and never proves a call path.",

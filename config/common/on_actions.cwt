@@ -13,6 +13,8 @@ types = {
 		subtype[dynamic_planet_killer] = { }
 		obsolete_keys = {
 			empire_init_capital_planet = "renamed to empire_init_capital_colony"
+			on_cosmogenesis_exodus_planet_reached = "removed in Stellaris 4.6.2"
+			on_cosmogenesis_exodus_fleet_reached = "removed in Stellaris 4.6.2"
 			on_planet_ascension_tier_increased = "renamed to on_colony_ascension_tier_increased"
 			on_planet_attackers_lose = "renamed to on_colony_attackers_lose"
 			on_planet_attackers_win = "renamed to on_colony_attackers_win"
@@ -522,6 +524,9 @@ types = {
 		## type_key_filter = on_pop_assembly
 		## replace_scope = { this = colony root = colony from = country fromfrom = pop_group }
 		subtype[on_pop_assembly] = { }
+		## type_key_filter = on_forced_species_integration
+		## replace_scope = { this = colony root = colony from = country fromfrom = pop_group }
+		subtype[on_forced_species_integration] = { }
 		## type_key_filter = on_pop_purged
 		## replace_scope = { this = colony root = colony from = country fromfrom = pop_group }
 		subtype[on_pop_purged] = { }
@@ -1137,10 +1142,15 @@ types = {
 		subtype[on_azaryn_target_planet_reached] = { }
 		## type_key_filter = on_azaryn_action_cancel
 		subtype[on_azaryn_action_cancel] = { }
-		## type_key_filter = on_cosmogenesis_exodus_planet_reached
-		subtype[on_cosmogenesis_exodus_planet_reached] = { }
-		## type_key_filter = on_cosmogenesis_exodus_fleet_reached
-		subtype[on_cosmogenesis_exodus_fleet_reached] = { }
+		## type_key_filter = on_horizon_needle_embark_planet
+		## replace_scope = { this = planet root = planet from = fleet }
+		subtype[on_horizon_needle_embark_planet] = { }
+		## type_key_filter = on_horizon_needle_dive
+		## replace_scope = { this = planet root = planet from = fleet }
+		subtype[on_horizon_needle_dive] = { }
+		## type_key_filter = on_horizon_needle_embark_fleet
+		## replace_scope = { this = fleet root = fleet from = fleet }
+		subtype[on_horizon_needle_embark_fleet] = { }
 		## type_key_filter = on_behemoth_fast_egg_planet_reached
 		subtype[on_behemoth_fast_egg_planet_reached] = { }
 		## type_key_filter = on_behemoth_slow_egg_planet_reached

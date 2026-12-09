@@ -537,6 +537,8 @@ ai_budget = {
 	type = expenditure
 	type = upkeep
 	category = <economic_category>
+	## cardinality = 0..1
+	require_usable_edict = bool
 
 	potential = {
 		alias_name[trigger] = alias_match_left[trigger]
