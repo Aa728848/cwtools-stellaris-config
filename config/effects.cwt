@@ -3144,8 +3144,8 @@ alias[effect:create_ambient_object] = {
 	## cardinality = 0..1
 	entity_scale_to_size = bool
 	## cardinality = 0..1
-	###Scale by a literal value or a scripted variable (e.g. effect_size_var)
-	scripted_scale = variable_field
+	###Scale by a number or value expression (e.g. effect_size_var)
+	scripted_scale = value_field
 	## cardinality = 0..1
 	play_animation_once = bool
 	## cardinality = 0..1
