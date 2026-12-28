@@ -766,16 +766,15 @@ alias[trigger:count_bypass_in_system] =  {
 	count = all
 	count = int_value_field
 	count = value[variable]
-	count = value[variable]
 	## cardinality = 0..1
-	## push_scope = galactic_object
+	## push_scope = bypass
 	limit = { alias_name[trigger] = alias_match_left[trigger] }
 }
 
 alias[effect:scope_field] = { alias_name[effect] = alias_match_left[effect] }
 
 ## push_scope = leader
-### Executes enclosed effects on a random leader owned by scoped country that meets the limit criteria
+### Executes enclosed effects on each leader owned by scoped country that meets the limit criteria
 ## cost = o(n)_owned
 alias[effect:every_owned_leader] = {
 	##cardinality = 0..1
@@ -4864,7 +4863,7 @@ alias[trigger:count_owned_nonprimary_starbase] = {
 	limit = { alias_name[trigger] = alias_match_left[trigger] }
 }
 
-## push_scope = planet
+## push_scope = colony
 ###Iterate through each colony in the current system - executes the enclosed effects on all of them for which the limit triggers return true
 alias[effect:every_system_planet_colony] = {
 	## cardinality = 0..1
@@ -4880,7 +4879,7 @@ alias[effect:every_system_ship_colony] = {
 	alias_name[effect] = alias_match_left[effect]
 }
 
-## push_scope = planet
+## push_scope = colony
 ###Iterate through each colony in the current system - executes the enclosed effects on one of them for which the limit triggers return true. Picks the specific object according to the order specified (position 0, order_by = trigger:num_pops would run the effects on the X with the most pops)
 alias[effect:ordered_system_planet_colony] = {
 	## cardinality = 0..1
@@ -4929,7 +4928,7 @@ alias[effect:ordered_system_ship_colony] = {
 	alias_name[effect] = alias_match_left[effect]
 }
 
-## push_scope = planet
+## push_scope = colony
 ###Iterate through each colony in the current system - executes the enclosed effects on one of them for which the limit triggers return true. Picks the specific object randomly.
 alias[effect:random_system_planet_colony] = {
 	## cardinality = 0..1
@@ -4956,7 +4955,7 @@ alias[effect:random_system_ship_colony] = {
 	}
 }
 
-## push_scope = planet
+## push_scope = colony
 ###Iterate through every colony in the system - checks whether the enclosed triggers return true for any of them
 alias[trigger:any_system_planet_colony] = {
 	alias_name[trigger] = alias_match_left[trigger]
@@ -4975,7 +4974,7 @@ alias[trigger:count_system_planet_colony] = {
 	count = int_value_field
 	count = value[variable]
 	## cardinality = 0..1
-	## push_scope = planet
+	## push_scope = colony
 	limit = { alias_name[trigger] = alias_match_left[trigger] }
 }
 
@@ -4987,7 +4986,7 @@ alias[trigger:count_system_ship_colony] = {
 	count = int_value_field
 	count = value[variable]
 	## cardinality = 0..1
-	## push_scope = planet
+	## push_scope = colony
 	limit = { alias_name[trigger] = alias_match_left[trigger] }
 }
 
@@ -5996,7 +5995,7 @@ alias[effect:every_exhibit] = {
 	alias_name[effect] = alias_match_left[effect]
 }
 
-## push_scope = galactic_object
+## push_scope = bypass
 ###Iterate through every bypass in the scoped galactic object. - checks whether the enclosed triggers return true for any of them
 alias[trigger:any_bypass_in_system] = {
 	alias_name[trigger] = alias_match_left[trigger]
