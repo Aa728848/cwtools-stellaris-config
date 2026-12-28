@@ -32,6 +32,8 @@ types = {
 		subtype[framed_animated_sprite] = {}
 		## type_key_filter = textSpriteType
 		subtype[text_sprite] = {}
+		## type_key_filter = portraitType
+		subtype[portrait] = {}
 	}
 }
 
@@ -53,10 +55,12 @@ progressbartype = {
 	
 	effectFile = filepath[gfx/FX/,.shader]
 
+	## cardinality = 0..1
 	color = {
 		## cardinality = 3..4
 		float
 	}
+	## cardinality = 0..1
 	colortwo = {
 		## cardinality = 3..4
 		float
@@ -135,7 +139,7 @@ sprite = {
 		animationtexturescale = { x = float y = float }
 		## cardinality = 0..1
 		animationframes = {
-			## cardinality = 1..3
+			## cardinality = 1..inf
 			int
 		}
 	}
@@ -185,6 +189,9 @@ piechart = {
 	is_hover = bool
 	## cardinality = 0..1
 	colors = {
+		# 原版 government_view.gfx 使用无等号 rgb { r g b } 形式
+		## cardinality = 0..inf
+		colour[rgb]
 		## cardinality = 0..inf
 		rgb = { 
 			## cardinality = 3..4

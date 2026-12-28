@@ -26,28 +26,35 @@ enums = {
 	# Position of elements
 	enum[direction] = {
 		BOTTOM
+		BOTTOM_LEFT
+		BOTTOM_RIGHT
 		CENTER
+		CENTERED_DOWN
 		CENTERED_LEFT
 		CENTERED_UP
 		CENTERED_UP_BY_LINE
 		CENTERUP
 		CENTER_CENTER
+		CENTER_DOWN
 		CENTER_LEFT
 		CENTER_RIGHT
 		CENTER_UP
 		CENTRE
+		LEFT
+		LEFT_DOWN
 		LEFT_UP
+		LOWER_CENTER
+		LOWER_LEFT
+		LOWER_RIGHT
+		RIGHT
 		RIGHT_DOWN
+		RIGHT_UP
 		TOP
-		UPPER_CENTER
-	    CENTER_DOWN
-	    LEFT
-	    LOWER_LEFT
-	    LOWER_RIGHT
-	    RIGHT #this one doesn't appear in vanilla, I just assumed it exists in theory.
 		TOP_LEFT
-	    UPPER_LEFT #can be lower case as well! Vanilla has a mix of the two for no reason.
-	    UPPER_RIGHT
+		TOP_RIGHT
+		UPPER_CENTER
+		UPPER_LEFT
+		UPPER_RIGHT
 		vertical
 	}
 	enum[standard_format] = {
@@ -74,10 +81,9 @@ enums = {
 		toggle_cloud_save
 	}
 	enum[gui_fade_types] = {
-        smoothstep
+		smoothstep
 		accelerated
 		decelerated
-		smoothstep
 		linear
 	}
 	complex_enum[scrollbar_types] = {
@@ -108,8 +114,8 @@ alias[gui:positionType] = {
 	name = scalar
 	## cardinality = 0..1
 	position = {
-		x = int
-		y = int
+		x = float
+		y = float
 	}
 	## cardinality = 0..1
 	dynamic_extra_height = float
@@ -128,11 +134,11 @@ alias[gui:positionType] = {
 		## cardinality = 0..1
 		hide_position = { x = int y = int }
 		## cardinality = 0..1
-		animation_time = int
+		animation_time = float
 		## cardinality = 0..1
 		animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
-		show_sound = "select_click"
+		show_sound = <sound_effect>
 		## cardinality = 0..1
 		moveable = bool
 		## cardinality = 0..1
@@ -186,11 +192,11 @@ alias[gui:instantTextboxType] = {
 		## cardinality = 0..1
 		hide_position = { x = int y = int }
 		## cardinality = 0..1
-		animation_time = int
+		animation_time = float
 		## cardinality = 0..1
 		animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
-		show_sound = "select_click"
+		show_sound = <sound_effect>
 		## cardinality = 0..1
 		moveable = bool
 		## cardinality = 0..1
@@ -293,11 +299,11 @@ alias[gui:smoothListboxType] = {
 		## cardinality = 0..1
 		hide_position = { x = int y = int }
 		## cardinality = 0..1
-		animation_time = int
+		animation_time = float
 		## cardinality = 0..1
 		animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
-		show_sound = "select_click"
+		show_sound = <sound_effect>
 		## cardinality = 0..1
 		moveable = bool
 		## cardinality = 0..1
@@ -340,6 +346,10 @@ alias[gui:containerWindowType] = {
 	## cardinality = 0..1
 	smooth_scrolling = bool
 	## cardinality = 0..1
+	horizontalScrollbar = enum[vertical_scrollbar_types]
+	## cardinality = 0..1
+	horizontalScrollbar = enum[scrollbar_types]
+	## cardinality = 0..1
 	horizontalScrollbar = scalar
 	## cardinality = 0..1
 	click_to_front = bool
@@ -362,6 +372,7 @@ alias[gui:containerWindowType] = {
 		alias_name[gui_standard_element] = alias_match_left[gui_standard_element]
 		alias_name[gui_background] = alias_match_left[gui_background]
 		alias_name[gui] = alias_match_left[gui]
+		alias_name[gui_button] = alias_match_left[gui_button]
 	}
 	## cardinality = 0..inf
 	if_scaled_resolution = {
@@ -378,11 +389,11 @@ alias[gui:containerWindowType] = {
 		## cardinality = 0..1
 		hide_position = { x = int y = int }
 		## cardinality = 0..1
-		animation_time = int
+		animation_time = float
 		## cardinality = 0..1
 		animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
-		show_sound = "select_click"
+		show_sound = <sound_effect>
 		## cardinality = 0..1
 		moveable = bool
 		## cardinality = 0..1
@@ -504,11 +515,11 @@ alias[gui:iconType] = {
 		## cardinality = 0..1
 		hide_position = { x = int y = int }
 		## cardinality = 0..1
-		animation_time = int
+		animation_time = float
 		## cardinality = 0..1
 		animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
-		show_sound = "select_click"
+		show_sound = <sound_effect>
 		## cardinality = 0..1
 		moveable = bool
 		## cardinality = 0..1
@@ -574,11 +585,11 @@ alias[gui_button:buttonType] = {
 		## cardinality = 0..1
 		hide_position = { x = int y = int }
 		## cardinality = 0..1
-		animation_time = int
+		animation_time = float
 		## cardinality = 0..1
 		animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
-		show_sound = "select_click"
+		show_sound = <sound_effect>
 		## cardinality = 0..1
 		moveable = bool
 		## cardinality = 0..1
@@ -608,11 +619,45 @@ alias[gui_button:effectButtonType] = {
 	## cardinality = 0..1
 	id = scalar
 	name = scalar
+	## cardinality = 0..1
+	alpha = float
+	## cardinality = 0..1
+	centerPosition = bool
 
 	## cardinality = 0..1
 	text_offset = { x = int y = int }
 	### The effect key is defined under /common/button_effects.
 	effect = <button_effect>
+	## cardinality = 0..inf
+	if_resolution = {
+		## cardinality = 0..1
+		max_height = int
+		## cardinality = 0..1
+		min_height = int
+		## cardinality = 0..1
+		max_width = int
+		## cardinality = 0..1
+		min_width = int
+		alias_name[gui_standard_element] = alias_match_left[gui_standard_element]
+		alias_name[gui_sprite] = alias_match_left[gui_sprite]
+		alias_name[gui_localisation] = alias_match_left[gui_localisation]
+		alias_name[gui_sound] = alias_match_left[gui_sound]
+	}
+	## cardinality = 0..inf
+	if_scaled_resolution = {
+		## cardinality = 0..1
+		max_height = int
+		## cardinality = 0..1
+		min_height = int
+		## cardinality = 0..1
+		max_width = int
+		## cardinality = 0..1
+		min_width = int
+		alias_name[gui_standard_element] = alias_match_left[gui_standard_element]
+		alias_name[gui_sprite] = alias_match_left[gui_sprite]
+		alias_name[gui_localisation] = alias_match_left[gui_localisation]
+		alias_name[gui_sound] = alias_match_left[gui_sound]
+	}
 
 	alias_name[gui_localisation] = alias_match_left[gui_localisation]
 	alias_name[gui_sound] = alias_match_left[gui_sound]
@@ -646,8 +691,8 @@ alias[gui:browserType] = {
 	## cardinality = 0..1
 	spriteType = <sprite>
 	position = {
-		x = int
-		y = int
+		x = float
+		y = float
 	}
 	size = {
 		x = float
@@ -689,6 +734,10 @@ alias[gui:scrollbarType] = {
 	stepSize = float
 	startValue = int
 	## cardinality = 0..1
+	horizontal = bool
+	## cardinality = 0..1
+	horizontal = int[0..1]
+	## cardinality = 0..1
 	snappoint_center = scalar
 	## cardinality = 0..1
 	snappoint = scalar
@@ -711,6 +760,10 @@ alias[gui:extendedScrollbarType] = {
 
 	startValue = int
 
+	## cardinality = 0..1
+	horizontal = bool
+	## cardinality = 0..1
+	horizontal = int[0..1]
 	alias_name[gui_background] = alias_match_left[gui_background] #see the bottom of the file!
 	alias_name[gui_standard_element] = alias_match_left[gui_standard_element]
 
@@ -763,6 +816,43 @@ alias[gui:checkboxType] = {
 	## cardinality = 0..1
 	shortCut = scalar
 
+	## cardinality = 0..1
+	frame = int
+	## cardinality = 0..1
+	alpha = float
+	## cardinality = 0..1
+	centerPosition = bool
+	## cardinality = 0..inf
+	if_resolution = {
+		## cardinality = 0..1
+		max_height = int
+		## cardinality = 0..1
+		min_height = int
+		## cardinality = 0..1
+		max_width = int
+		## cardinality = 0..1
+		min_width = int
+		alias_name[gui_standard_element] = alias_match_left[gui_standard_element]
+		alias_name[gui_sprite] = alias_match_left[gui_sprite]
+		alias_name[gui_localisation] = alias_match_left[gui_localisation]
+		alias_name[gui_sound] = alias_match_left[gui_sound]
+	}
+	## cardinality = 0..inf
+	if_scaled_resolution = {
+		## cardinality = 0..1
+		max_height = int
+		## cardinality = 0..1
+		min_height = int
+		## cardinality = 0..1
+		max_width = int
+		## cardinality = 0..1
+		min_width = int
+		alias_name[gui_standard_element] = alias_match_left[gui_standard_element]
+		alias_name[gui_sprite] = alias_match_left[gui_sprite]
+		alias_name[gui_localisation] = alias_match_left[gui_localisation]
+		alias_name[gui_sound] = alias_match_left[gui_sound]
+	}
+
 	alias_name[gui_sprite] = alias_match_left[gui_sprite]
 	alias_name[gui_localisation] = alias_match_left[gui_localisation]
 	alias_name[gui_standard_element] = alias_match_left[gui_standard_element]
@@ -813,11 +903,11 @@ alias[gui:listBoxType] = {
 		## cardinality = 0..1
 		hide_position = { x = int y = int }
 		## cardinality = 0..1
-		animation_time = int
+		animation_time = float
 		## cardinality = 0..1
 		animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
-		show_sound = "select_click"
+		show_sound = <sound_effect>
 		## cardinality = 0..1
 		moveable = bool
 		## cardinality = 0..1
@@ -841,11 +931,11 @@ alias[gui:gridBoxType] = {
 	## cardinality = 0..1
 	slotSize = {
 		## cardinality = 0..1
-		width = int
+		width = float
 		## cardinality = 0..1
 		width = percentage_field
 		## cardinality = 0..1
-		height = int
+		height = float
 		## cardinality = 0..1
 		height = percentage_field
 	}
@@ -948,13 +1038,9 @@ alias[gui:dropDownBoxType] = {
 			y = int
 		}
 		## cardinality = 0..1
-		hide_animation_type = decelerated
+		hide_animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
-		hide_animation_type = accelerated
-		## cardinality = 0..1
-		show_animation_type = decelerated
-		## cardinality = 0..1
-		show_animation_type = accelerated
+		show_animation_type = enum[gui_fade_types]
 		## cardinality = 0..1
 		animation_time = float
 		## cardinality = 0..1
@@ -985,8 +1071,8 @@ alias[overlay:overlay] = {
 	overSprite = <sprite>
 	## cardinality = 0..1
 	position = {
-		x = int
-		y = int
+		x = float
+		y = float
 	}
 	## cardinality = 0..1
 	size = {
@@ -1067,6 +1153,8 @@ alias[gui_localisation:tooltipText] = localisation
 alias[gui_localisation:delayedTooltipText] = localisation
 alias[gui_localisation:pdx_tooltip] = scalar #since many are not defined anyway but are hardcoded.
 alias[gui_localisation:pdx_tooltip_delayed] = localisation
+alias[gui_localisation:pdx_disabled_tooltip] = scalar
+alias[gui_localisation:pdx_disabled_tooltip_delayed] = localisation
 alias[gui_localisation:pdx_tooltip_anchor_orientation] = enum[direction]
 alias[gui_localisation:pdx_tooltip_anchor_offset]= {
 	x = float
