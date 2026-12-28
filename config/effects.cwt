@@ -1903,7 +1903,7 @@ alias[effect:set_graphical_culture] = scope[any]
 ###Creates a new species. The habitability trait is determined by homeworld, traits = random, traits = { ideal_planet_class = <pc_XYZ> }, traits = <trait_pc_XYZ_preference>, or else is assigned randomly.
 ## forbid_quoted_values = { from }
 ## cost = o(n^2)
-## engine = The command's own implementation scans a container on the scoped object, so cost grows with how much that object holds.
+## engine = Quadratic cost from repeated species/trait matching and dedup work when creating a new species entry.
 ## engine_evidence = CCreateSpecies::ExecuteActual (loop in the command implementation); dump L6367743
 alias[effect:create_species] = {
 	## cardinality = 0..1
@@ -2555,7 +2555,7 @@ alias[effect:clone_leader] = {
 alias[effect:set_age] = int_value_field
 ###Creates a new, modified species based on an already-extant species
 ## cost = o(n^2)
-## engine = The command's own implementation scans a container on the scoped object, so cost grows with how much that object holds. Cheaper: mutate_species edits traits in place without the O(species x traits^2) dedup scan; call once from country scope, merge trait changes into one block.
+## engine = Quadratic cost from the O(species x traits^2) dedup/rebuild scan when modifying species. Cheaper: mutate_species edits traits in place without the O(species x traits^2) dedup scan; call once from country scope, merge trait changes into one block.
 ## engine_evidence = CModifySpecies::ExecuteActual (loop in the command implementation); dump L6428610
 alias[effect:modify_species] = {
 	## cardinality = 0..1
@@ -2858,7 +2858,7 @@ alias[effect:add_colony_progress] = value_field[0.0..1.0]
 alias[effect:add_global_ship_design] = <global_ship_design>
 ### Adds a hyperlane between two systems
 ## cost = o(n^2)
-## engine = The command delegates to a helper that scans a container, so cost grows with the size of that container.
+## engine = Quadratic cost when mutating hyperlane topology and refreshing hyperlane/distance caches.
 ## engine_evidence = CGalacticObject::HasHyperLaneTo (delegates to a helper that scans); dump L2882313
 alias[effect:add_hyperlane] = {
 	from = scope[galactic_object]
@@ -3811,7 +3811,7 @@ alias[effect:remove_army] = bool
 alias[effect:remove_auto_move_target] = bool
 ### Removes existing hyperlane between two systems
 ## cost = o(n^2)
-## engine = The command delegates to a helper that scans a container, so cost grows with the size of that container.
+## engine = Quadratic cost when mutating hyperlane topology and refreshing hyperlane/distance caches.
 ## engine_evidence = CGalacticObject::HasHyperLaneTo (delegates to a helper that scans); dump L2882313
 alias[effect:remove_hyperlane] = {
 	from = scope[galactic_object]
@@ -4261,7 +4261,7 @@ alias[effect:spawn_planet] = {
 
 ### Spawns a new system at a position relative to the scoped system/planet/ship.
 ## cost = o(n^2)
-## engine = The command delegates to a helper that scans a container, so cost grows with the size of that container. Rebuilds the O(N^2) galactic distance cache per call unless wrapped in a spawn-system batch block.
+## engine = Rebuilds the O(N^2) galactic distance cache per call unless wrapped in a spawn-system batch block (set_spawn_system_batch = begin/end).
 ## engine_evidence = CSystemInitializerUseCounter::HasReachedMaxUses (delegates to a helper that scans); dump L1361766
 alias[effect:spawn_system] = {
 	## cardinality = 0..1
@@ -6712,7 +6712,7 @@ alias[effect:add_zone] = {
 
 ###Triggers the sub-species integration step for a country.
 ## cost = o(n^2)
-## engine = The command delegates to a helper that scans a container, so cost grows with the size of that container.
+## engine = Quadratic cost from scanning and integrating subspecies across empire species entries.
 ## engine_evidence = CCountry::HandleSubSpeciesIntegration (delegates to a helper that scans); dump L2196981
 alias[effect:integrate_species] = bool
 ###Restores a certain percentage of shield points to the scoped ship or fleet
@@ -7057,7 +7057,7 @@ alias[effect:create_pop_group] = {
 
 ###Triggers the merge of similar sub-species for a country.
 ## cost = o(n^2)
-## engine = The command delegates to a helper that scans a container, so cost grows with the size of that container.
+## engine = Quadratic cost from pairwise comparison and merging of identical species entries.
 ## engine_evidence = CCountry::HandleIdenticalSpeciesMerge (delegates to a helper that scans); dump L2198378
 alias[effect:merge_species] = bool
 ###Sets the purge type for the entire planet

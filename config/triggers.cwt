@@ -267,9 +267,9 @@ alias[trigger:timed_flag_days_left] = {
 }
 
 ###Checks if the country has a specific relation flag towards target country
-## cost = o(log n)
-## engine = The command's own implementation scans a container on the scoped object, so cost grows with how much that object holds.
-## engine_evidence = CHasFlagTrigger::ActualEvaluate (loop in the command implementation)
+## cost = o(n)
+## engine = Linearly scans the relation's flag array (same CHasFlagTrigger implementation as reverse_has_relation_flag).
+## engine_evidence = CHasFlagTrigger::ActualEvaluate (loop in the command implementation); dump L7235978
 alias[trigger:has_relation_flag] = {
 	who = scope_group[target_country]
 	## severity = warning
@@ -362,8 +362,8 @@ alias[trigger:pop_amount_percentage] = {
 alias[trigger:support] == value_field[0.0..1.0]
 ###Checks the country's used naval capacity in relative terms (0.00-1.00)
 ## cost = script_eval
-## engine = No container scan was found in the command's implementation or in the helpers it calls directly; the work is a lookup or a fixed number of steps. Cheaper: used_naval_capacity_integer or fleet_size (both O(1) cached fields).
-## engine_evidence = CUsedNavalCapacityPercentTrigger::GetTriggerValue (no scan in the command or its direct callees)
+## engine = Computes dynamic naval capacity usage via CCountry::CalcNavyCapacityUsagePercent instead of reading a cached scalar. Cheaper: used_naval_capacity_integer or fleet_size (both O(1) cached fields).
+## engine_evidence = CUsedNavalCapacityPercentTrigger::GetTriggerValue (delegates to CalcNavyCapacityUsagePercent); dump L7357075
 alias[trigger:used_naval_capacity_percent] == value_field
 ###Checks if the country is a specific type
 ## cost = o(1)
@@ -462,8 +462,8 @@ alias[trigger:is_guaranteeing] = scope_group[target_country]
 alias[trigger:has_truce] = scope_group[target_country]
 ###Checks if the country is at war with the target country
 ## cost = o(log n)
-## engine = No container scan was found in the command's implementation or in the helpers it calls directly; the work is a lookup or a fixed number of steps.
-## engine_evidence = CIsAtWarWithTrigger::ActualEvaluate (no scan in the command or its direct callees); dump L7247529
+## engine = Binary-searches the sorted relation array via CCountryRelationsManager::GetRelation, then reads CRelation::HasWar (O(1)).
+## engine_evidence = CIsAtWarWithTrigger::ActualEvaluate (L7247529); CCountryRelationsManager::GetRelation binary search (L2478185)
 alias[trigger:is_at_war_with] = scope_group[target_country]
 ###Checks if the planet/system is within the borders of the target country
 ## cost = o(1)
@@ -537,8 +537,8 @@ alias[trigger:is_subspecies] = scope_group[target_species]
 #any scope
 ###Checks if a target scope exists
 ## cost = scope_copy
-## engine = The command delegates to a helper that scans a container, so cost grows with the size of that container.
-## engine_evidence = CEventTarget::ValidateScope (delegates to a helper that scans)
+## engine = Walks the CEventTarget scope chain to validate target existence; allocates and copies scope/event-target state when resolving chains.
+## engine_evidence = CEventTarget::ValidateScope (chain walk in eventtarget.cpp); dump L2775224
 alias[trigger:exists] = scope[any]
 
 ###Checks if the country is hostile towards target country
@@ -761,8 +761,8 @@ alias[trigger:is_war_participant] = scope[war]
 
 ###Checks the country's opinion of the target country against a specific value
 ## cost = script_eval
-## engine = No container scan was found in the command's implementation or in the helpers it calls directly; the work is a lookup or a fixed number of steps. Cheaper: put cheap filters first (AND short-circuits): is_planet_class, has_owner, is_ai, is_country_type.
-## engine_evidence = COpinionTrigger::GetTriggerValue (no scan in the command or its direct callees)
+## engine = Evaluates bilateral opinion dynamically via COpinionCalculator rather than reading a cached scalar. Cheaper: put cheap filters first (AND short-circuits): is_planet_class, has_owner, is_ai, is_country_type.
+## engine_evidence = COpinionTrigger::GetTriggerValue (delegates to opinion calculator)
 alias[trigger:opinion] = {
 	who = scope_group[target_country]
 	value = int_value_field
@@ -2178,9 +2178,9 @@ alias[trigger:num_energy] == int_value_field
 alias[trigger:num_engineering] == int_value_field
 
 ### Checks the country's number of fleets
-## cost = o(n)_owned
-## engine = No container scan was found in the command's implementation or in the helpers it calls directly; the work is a lookup or a fixed number of steps.
-## engine_evidence = CNumFleetsTrigger::GetTriggerValue (no scan in the command or its direct callees); dump L7323137
+## cost = o(1)
+## engine = Reads the country's cached fleet count field directly (no container scan).
+## engine_evidence = CNumFleetsTrigger::GetTriggerValue (reads *(int *)(country + 0x30fc)); dump L7323135
 alias[trigger:num_fleets] == int_value_field
 
 ### Checks how many of target country's ships that the country has destroyed
@@ -2359,8 +2359,8 @@ alias[trigger:text] = localisation
 
 ### Checks target country's opinion value of the current country
 ## cost = script_eval
-## engine = No container scan was found in the command's implementation or in the helpers it calls directly; the work is a lookup or a fixed number of steps. Cheaper: put cheap filters first (AND short-circuits): is_planet_class, has_owner, is_ai, is_country_type.
-## engine_evidence = CTheirOpinionTrigger::GetTriggerValue (no scan in the command or its direct callees)
+## engine = Evaluates the target country's opinion dynamically via COpinionCalculator rather than reading a cached scalar. Cheaper: put cheap filters first (AND short-circuits): is_planet_class, has_owner, is_ai, is_country_type.
+## engine_evidence = CTheirOpinionTrigger::GetTriggerValue (delegates to opinion calculator)
 alias[trigger:their_opinion] = {
 	who = scope_group[target_country]
 	value = int_value_field
@@ -2547,7 +2547,7 @@ alias[trigger:has_branch_office] = bool
 
 ###Checks if the country is a criminal syndicate
 ## cost = o(n)
-## engine = No container scan was found in the command's implementation or in the helpers it calls directly; the work is a lookup or a fixed number of steps.
+## engine = Delegates to CGameRules::IsCriminalSyndicate, whose helper scans related entries.
 ## engine_evidence = CGameRules::IsCriminalSyndicate (delegates to a helper that scans); dump L488661
 alias[trigger:is_criminal_syndicate] = bool
 
@@ -3129,8 +3129,8 @@ alias[trigger:is_harming_relations_with] = scope_group[target_country]
 
 ###Checks whether the country has the specified opinion level to the specified country.
 ## cost = script_eval
-## engine = No container scan was found in the command's implementation or in the helpers it calls directly; the work is a lookup or a fixed number of steps.
-## engine_evidence = COpinionLevelTrigger::ActualEvaluate (no scan in the command or its direct callees)
+## engine = Evaluates bilateral opinion dynamically via COpinionCalculator::GetRelationBetween and maps it to an opinion level.
+## engine_evidence = COpinionLevelTrigger::ActualEvaluate (COpinionCalculator::GetRelationBetween); dump L7271138
 alias[trigger:opinion_level] = {
 	who = scope_group[target_country]
 	level = enum[opinion_levels]
@@ -4646,7 +4646,7 @@ alias[trigger:can_give_specimen] = <specimen>
 
 ###Check if the scoped exhibit is active
 ## cost = o(n)
-## engine = No container scan was found in the command's implementation or in the helpers it calls directly; the work is a lookup or a fixed number of steps.
+## engine = Delegates to CGameRules::CanUseExhibits, whose helper scans related entries.
 ## engine_evidence = CGameRules::CanUseExhibits (delegates to a helper that scans); dump L501021
 alias[trigger:is_exhibit_active] = bool
 
