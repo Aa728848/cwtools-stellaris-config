@@ -5407,6 +5407,8 @@ alias[effect:set_saved_date] = {
 	## cardinality = 0..1
 	key = value_set[carrier_flag]
 	## cardinality = 0..1
+	key = value_set[spynetwork_flag]
+	## cardinality = 0..1
 	key = scalar	#todo: actually a flag of the current scope type
 	## cardinality = 0..1
 	###Time until the date you wish to save. Default is present
@@ -6843,8 +6845,8 @@ alias[effect:transfer_pop_amount] = {
 	## cardinality = 0..1
 	growth_category = enum[growth_category]
 	## cardinality = 0..1
-	## keep_automodding keeps the moved pops' Auto-Modding progress when both pop groups are on the same planet.
-	keep_automodding = bool
+	## keep_automodding controls which Auto-Modding progress the moved pops keep when both pop groups are on the same colony.
+	keep_automodding = enum[transfer_pop_keep_automodding]
 }
 
 ###Set planet preference trait for scoped species (removing the current one, if any).
@@ -7944,6 +7946,8 @@ alias[effect:copy_modules_from] = scope[megastructure]
 alias[effect:create_ideology] = {
 	## cardinality = 0..1
 	ethic = <ethos>
+	## cardinality = 0..1
+	faction = scope[pop_faction]
 	## cardinality = 0..1
 	faction = <pop_faction>
 	## cardinality = 0..1

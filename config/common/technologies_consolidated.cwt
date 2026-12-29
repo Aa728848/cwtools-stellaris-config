@@ -169,6 +169,7 @@ technology = {
 		}
 		## cardinality = 0..inf
 		prereqfor_desc = {
+			## cardinality = 0..inf
 			custom = {
 				title = localisation
 				## cardinality = 0..1

@@ -83,6 +83,7 @@ types = {
 	type[ai_budget] = {
 		path = "game/common/ai_budget"
 	}
+	# legacy: directory removed in 4.6
 	type[trade_conversion] = {
 		path = "game/common/trade_conversions"
 	}
@@ -1022,6 +1023,7 @@ ai_espionage_spynetworks = {
 
 	## cardinality = 0..1
 	operations = {
+		## cardinality = 0..inf
 		scalar = {
 			operation_policy = <ai_espionage_operations>
 			target_value = { 

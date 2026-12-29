@@ -283,6 +283,7 @@ enums = {
 		first_contact
 		galactic_community
 		harm_relations
+		ideology
 		improve_relations
 		none
 		patron_attunement
@@ -410,6 +411,7 @@ enums = {
 		is_under_open_technological_enlightenment
 		is_under_stratified_technological_enlightenment
 		has_pre_ftl_trade
+		waystation_pact
 	}
 	enum[awareness_levels] = {
 		none
@@ -565,7 +567,13 @@ enums = {
 		"GROWTH_CAT_PROMOTION"
 		"GROWTH_CAT_GROWTH"
 		"GROWTH_CAT_ASSEMBLY"
+		"GROWTH_CAT_SPECIES_MOD"
 		"GROWTH_CAT_OTHER"
+	}
+	enum[transfer_pop_keep_automodding] = {
+		none
+		habitability_only
+		all
 	}
 	enum[order_by] = {
 		local_pop_amount
@@ -688,7 +696,9 @@ enums = {
 		affected_by_electric_storm
 		affected_by_gravity_storm
 		affected_by_magnetic_storm
+		affected_by_nexus_storm
 		affected_by_particle_storm
+		affected_by_shroud_storm
 		affected_by_solar_storm
 		affluence_center_can_build
 		affluence_emporium_can_build
@@ -713,6 +723,7 @@ enums = {
 		buildings_good_energy
 		buildings_good_food
 		buildings_good_minerals
+		cultural_envoy_convert_in_progress
 		chinorr_combine
 		class_3_singularity_can_build
 		class_4_singularity_can_build

@@ -1356,7 +1356,7 @@ Supported Scopes: country
 
 has_envoy_task - Checks the scoped leader's diplomatic/envoy task.
 has_envoy_task = {
-	task = improve_relations/harm_relations/federation/galactic_community/spy_network/first_contact/strengthen_imperial_authority/undermine_imperial_authority/none
+	task = improve_relations/harm_relations/federation/galactic_community/spy_network/first_contact/strengthen_imperial_authority/undermine_imperial_authority/ideology/none
 	target = <country> (optional)
 }
 Supported Scopes: leader
@@ -8199,7 +8199,7 @@ transfer_pop_amount = {
 	amount = <amount> OR percentage = <percentage>
 	random = <number> (optional) If set, the amount will be randomized in [max(0, size - random), size + random].
 	growth_category = <key> (optional, default: 'GROWTH_CAT_OTHER')
-	keep_automodding = <yes/no> (optional, default: no) If yes, the moved pops keep their Auto-Modding progress. Only applies when both pop groups are on the same colony.
+	keep_automodding = <none/habitability_only/all> (optional, default: none) The Auto-Modding progress the moved pops keep. 'habitability_only' keeps the habitability progress, 'all' also keeps the job-trait progress. Only applies when both pop groups are on the same colony.
 }
 Supported Scopes: all
 
