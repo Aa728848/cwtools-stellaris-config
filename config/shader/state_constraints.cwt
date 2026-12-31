@@ -1,0 +1,140 @@
+# Stellaris 4.6.2 Paradox Shader (FX DSL) declarative field constraints.
+# Evidence: SGfxSamplerReader, SGfxBlendStateReader, SGfxDepthStencilStateReader,
+# SGfxRasterizerStateReader and the GfxStringTo* conversion helpers in the 4.6.2 dump.
+# Keep enum members and field value kinds here; PdxShaderSemantics only interprets this
+# CWT data. Unknown fields and macro/expression values remain outside literal checks.
+
+enums = {
+	enum[shader_sampler_filter] = {
+		none
+		point
+		linear
+		anisotropic
+	}
+	enum[shader_sampler_address] = {
+		wrap
+		mirror
+		clamp
+		border
+		mirror_once
+	}
+	enum[shader_texture_type] = {
+		2d
+		shadow
+		cube
+		3d
+	}
+	enum[shader_blend_factor] = {
+		zero
+		one
+		src_color
+		inv_src_color
+		src_alpha
+		inv_src_alpha
+		dest_alpha
+		inv_dest_alpha
+		dest_color
+		inv_dest_color
+		src_alpha_sat
+		blend_factor
+		inv_blend_factor
+		src1_color
+		inv_src1_color
+		src1_alpha
+		inv_src1_alpha
+	}
+	enum[shader_depth_write_mask] = {
+		depth_write_zero
+		depth_write_all
+	}
+	enum[shader_blend_operation] = {
+		blend_op_add
+		blend_op_subtract
+		blend_op_rev_subtract
+		blend_op_min
+		blend_op_max
+	}
+	enum[shader_comparison_function] = {
+		comparison_never
+		comparison_less
+		comparison_equal
+		comparison_less_equal
+		comparison_greater
+		comparison_not_equal
+		comparison_greater_equal
+		comparison_always
+	}
+	enum[shader_stencil_operation] = {
+		stencil_op_keep
+		stencil_op_zero
+		stencil_op_replace
+		stencil_op_incr_sat
+		stencil_op_decr_sat
+		stencil_op_invert
+		stencil_op_incr
+		stencil_op_decr
+	}
+	enum[shader_cull_mode] = {
+		cull_none
+		cull_front
+		cull_back
+		none
+		front
+		back
+	}
+	enum[shader_fill_mode] = {
+		fill_wireframe
+		fill_solid
+	}
+	# Completion samples for WriteMask. The regex below validates any component order;
+	# SGfx's GfxStringToWriteMask accepts letter components, not numeric D3D masks.
+	enum[shader_write_mask] = {
+		ALL
+		RED
+		GREEN
+		BLUE
+		ALPHA
+		RED|GREEN|BLUE
+		RED|GREEN|BLUE|ALPHA
+	}
+}
+
+alias[shader:state_rules] = {
+	BlendState = {
+		BlendEnable = bool
+		AlphaTest = bool
+		SourceBlend = enum[shader_blend_factor]
+		DestBlend = enum[shader_blend_factor]
+		SourceAlpha = enum[shader_blend_factor]
+		DestAlpha = enum[shader_blend_factor]
+		BlendOp = enum[shader_blend_operation]
+		BlendOpAlpha = enum[shader_blend_operation]
+		## completion_type = shader_write_mask
+		WriteMask = "re:^(?i)(?:ALL|(?:RED|GREEN|BLUE|ALPHA)(?:\|(?:RED|GREEN|BLUE|ALPHA))*)$"
+	}
+	DepthStencilState = {
+		DepthEnable = bool
+		DepthWriteMask = enum[shader_depth_write_mask]
+		DepthFunction = enum[shader_comparison_function]
+		FrontStencilFunc = enum[shader_comparison_function]
+		FrontStencilPassOp = enum[shader_stencil_operation]
+		FrontStencilFailOp = enum[shader_stencil_operation]
+		FrontStencilDepthFailOp = enum[shader_stencil_operation]
+	}
+	RasterizerState = {
+		CullMode = enum[shader_cull_mode]
+		FillMode = enum[shader_fill_mode]
+		FrontCCW = bool
+	}
+	Sampler = {
+		MinFilter = enum[shader_sampler_filter]
+		MagFilter = enum[shader_sampler_filter]
+		MipFilter = enum[shader_sampler_filter]
+		AddressU = enum[shader_sampler_address]
+		AddressV = enum[shader_sampler_address]
+		Type = enum[shader_texture_type]
+		MaxAnisotropy = int
+		Index = int
+		MipMapLodBias = float
+	}
+}

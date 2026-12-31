@@ -2,7 +2,7 @@
   "_schema": "cwtools/shader-abi-catalog/v1",
   "game": "stellaris",
   "game_version": "4.6.2",
-  "review_policy": "Entries are auto-registered from the gfx/FX inventory scan with automatic_inventory evidence and classify as engine entry points. Manually reviewed entries keep their original evidence across version upgrades while their declaration still exists.",
+  "review_policy": "Entries with automatic_inventory evidence record scanned Effect declarations and never classify as engine entry points. Only manually reviewed evidence can classify an Effect as engine_hardcoded. Reviewed entries keep their evidence across version upgrades while their declaration still exists.",
   "entries": [
     {
       "game": "stellaris",
