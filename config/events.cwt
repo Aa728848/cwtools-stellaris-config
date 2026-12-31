@@ -876,6 +876,10 @@ event = {
 alias[picture_event_data:picture_event_data] = {
 	# only one of each of these!
 	## cardinality = 0..1
+	### Static sprite bound to the event_picture control by CDiplomaticEventWindow.
+	### Ordinary event windows ignore this field and use the top-level picture field instead.
+	background = <sprite>
+	## cardinality = 0..1
 	room = scope_group[target_country]
 	## cardinality = 0..1
 	room = icon[gfx/portraits/city_sets]
