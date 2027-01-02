@@ -5384,7 +5384,7 @@ alias[trigger:num_owned_colonies] == value_field
 ## cost = o(n)
 ## engine = The command delegates to a helper that scans a container, so cost grows with the size of that container.
 ## engine_evidence = NScriptedActionUtil::CActiveAutomationSettings::IsActive (delegates to a helper that scans); dump L1449369
-alias[trigger:has_automation_setting] == enum[automation_settings]
+alias[trigger:has_automation_setting] == value_set[automation_setting]
 
 ### Checks what fraction of the country's storage cap for a resource is currently filled (0.00-1.00).
 ## supported_scopes = country
